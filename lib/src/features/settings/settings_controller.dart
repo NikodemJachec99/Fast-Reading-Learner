@@ -19,6 +19,10 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setReduceMotion({required bool enabled}) =>
       _update(state.copyWith(reduceMotion: enabled));
 
+  /// Changes the name displayed on Today. An empty name clears the greeting.
+  Future<void> setName(String name) =>
+      _update(state.copyWith(name: name.trim()));
+
   Future<void> _update(AppSettings settings) async {
     state = settings;
     await ref.read(settingsRepositoryProvider).save(settings);

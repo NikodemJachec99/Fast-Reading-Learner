@@ -15,16 +15,23 @@ class AppSettings {
   const AppSettings({
     this.readerTextSize = ReaderTextSize.large,
     this.reduceMotion = false,
+    this.name = '',
   });
 
   final ReaderTextSize readerTextSize;
   final bool reduceMotion;
+  final String name;
 
   /// Returns a copy with the given fields replaced.
-  AppSettings copyWith({ReaderTextSize? readerTextSize, bool? reduceMotion}) {
+  AppSettings copyWith({
+    ReaderTextSize? readerTextSize,
+    bool? reduceMotion,
+    String? name,
+  }) {
     return AppSettings(
       readerTextSize: readerTextSize ?? this.readerTextSize,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      name: name ?? this.name,
     );
   }
 
@@ -32,10 +39,11 @@ class AppSettings {
   bool operator ==(Object other) =>
       other is AppSettings &&
       other.readerTextSize == readerTextSize &&
-      other.reduceMotion == reduceMotion;
+      other.reduceMotion == reduceMotion &&
+      other.name == name;
 
   @override
-  int get hashCode => Object.hash(readerTextSize, reduceMotion);
+  int get hashCode => Object.hash(readerTextSize, reduceMotion, name);
 
   @override
   String toString() =>
