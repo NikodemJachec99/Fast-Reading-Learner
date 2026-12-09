@@ -15,6 +15,7 @@ class SettingsRepository {
 
   static const String _readerTextSizeKey = 'settings.readerTextSize';
   static const String _reduceMotionKey = 'settings.reduceMotion';
+  static const String _nameKey = 'settings.name';
 
   /// Loads the saved settings, falling back to defaults for missing or
   /// unknown values.
@@ -28,6 +29,7 @@ class SettingsRepository {
       readerTextSize: size ?? defaults.readerTextSize,
       reduceMotion:
           _preferences.getBool(_reduceMotionKey) ?? defaults.reduceMotion,
+      name: _preferences.getString(_nameKey) ?? defaults.name,
     );
   }
 
@@ -38,6 +40,7 @@ class SettingsRepository {
       settings.readerTextSize.name,
     );
     await _preferences.setBool(_reduceMotionKey, settings.reduceMotion);
+    await _preferences.setString(_nameKey, settings.name);
   }
 }
 
